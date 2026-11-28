@@ -1,0 +1,13 @@
+{#- The help page extends this. Override it at
+    templates/bundles/StijnhauHelpBundle/help/layout.html.twig to use your
+    own layout: keep the `help_title` and `help` blocks. -#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'stijnhau_help' %}
+
+{% block title %}{% block help_title %}{{ 'help.title'|trans }}{% endblock %}{% endblock %}
+
+{% block body %}
+    <div class="help">
+        {% block help %}{% endblock %}
+    </div>
+{% endblock %}

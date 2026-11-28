@@ -1,0 +1,13 @@
+{#- Every help admin page extends this. Override it at
+    templates/bundles/StijnhauHelpBundle/admin/layout.html.twig to use your
+    admin layout: keep the `help_title` and `help_admin` blocks. -#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'stijnhau_help' %}
+
+{% block title %}{% block help_title %}{{ 'admin.title'|trans }}{% endblock %}{% endblock %}
+
+{% block body %}
+    <div class="help-admin">
+        {% block help_admin %}{% endblock %}
+    </div>
+{% endblock %}

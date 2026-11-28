@@ -1,0 +1,26 @@
+{% extends '@StijnhauHelp/help/layout.html.twig' %}
+{% trans_default_domain 'stijnhau_help' %}
+
+{% block help %}
+    <div class="page-head"><h1>{{ 'help.title'|trans }}</h1></div>
+    {% set locale = app.request.locale %}
+    {% if sections is empty %}
+        <p class="empty">{{ 'help.none'|trans }}</p>
+    {% else %}
+        <nav class="help-toc" aria-label="{{ 'help.contents'|trans }}">
+            <ul>{% for s in sections %}<li><a href="#{{ s.slug }}">{{ s.icon }} {{ s.localizedTitle(locale) }}</a></li>{% endfor %}</ul>
+        </nav>
+        {% for s in sections %}
+            <section class="card help-section" id="{{ s.slug }}">
+                <h2>{{ s.icon }} {{ s.localizedTitle(locale) }}</h2>
+                {% if s.faq %}
+                    {% for item in faq[s.id] ?? [] %}
+                        <details class="help-faq"><summary>{{ item.question|raw }}</summary><div class="rich-text">{{ item.answer|raw }}</div></details>
+                    {% endfor %}
+                {% else %}
+                    <div class="help-body rich-text">{{ s.localizedBody(locale)|raw }}</div>
+                {% endif %}
+            </section>
+        {% endfor %}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends '@StijnhauHelp/admin/layout.html.twig' %}
+{% trans_default_domain 'stijnhau_help' %}
+
+{% block help_admin %}
+    <div class="page-head">
+        <h1>{{ 'admin.title'|trans }}</h1>
+        <a href="{{ path('stijnhau_help_admin_new') }}">+ {{ 'admin.new'|trans }}</a>
+    </div>
+    <section class="card">
+        {% if sections is empty %}
+            <p class="empty">{{ 'help.none'|trans }}</p>
+        {% else %}
+            <div class="table-scroll">
+            <table class="help-admin-sections">
+                <thead><tr><th>{{ 'form.title'|trans }}</th><th>{{ 'form.slug'|trans }}</th><th class="num">{{ 'form.position'|trans }}</th><th></th></tr></thead>
+                <tbody>
+                {% for s in sections %}
+                    <tr data-help-section="{{ s.slug }}">
+                        <td>{{ s.icon }} <a href="{{ path('stijnhau_help_admin_edit', {id: s.id}) }}">{{ s.title }}</a>{% if s.faq %} <span class="tag">{{ 'admin.faq'|trans }}</span>{% endif %}{% if s.translations is not empty %} <span class="meta">{{ s.translations|keys|map(l => l|upper)|join(', ') }}</span>{% endif %}</td>
+                        <td>#{{ s.slug }}</td>
+                        <td class="num">{{ s.position }}</td>
+                        <td class="help-admin-actions">
+                            {% for direction in ['up', 'down'] %}
+                                {% if (direction == 'up' and not loop.parent.loop.first) or (direction == 'down' and not loop.parent.loop.last) %}
+                                    <form method="post" action="{{ path('stijnhau_help_admin_move', {id: s.id, direction: direction}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('help-' ~ s.id) }}">
+                                        <button type="submit" aria-label="{{ ('admin.move_' ~ direction)|trans({'%title%': s.title}) }}">{{ direction == 'up' ? '↑' : '↓' }}</button>
+                                    </form>
+                                {% endif %}
+                            {% endfor %}
+                            <form method="post" action="{{ path('stijnhau_help_admin_delete', {id: s.id}) }}" onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ 'admin.confirm_delete'|trans({'%title%': s.title}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('help-' ~ s.id) }}">
+                                <button type="submit">{{ 'admin.delete'|trans }}</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}
