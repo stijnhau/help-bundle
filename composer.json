@@ -11,7 +11,7 @@
         "doctrine/orm": "^3.8",
         "psr/clock": "^1.0",
         "psr/event-dispatcher": "^1.0",
-        "stijnhau/moderation-bundle": "^0.1.1",
+        "stijnhau/moderation-bundle": "^0.1.1 || ^0.2",
         "symfony/clock": "^8.1",
         "symfony/config": "^8.1",
         "symfony/dependency-injection": "^8.1",
